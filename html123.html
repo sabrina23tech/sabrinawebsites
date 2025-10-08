@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Magic</title>
+    <!-- Use Tailwind CSS via CDN for responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c; /* Dark background color */
+            color: #e2e8f0; /* Light text color */
+        }
+</style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col items-center p-4 sm:p-8">
+
+        <!-- Navigation Bar -->
+        <nav class="bg-gray-800 bg-opacity-80 backdrop-filter backdrop-blur-lg fixed top-4 z-50 w-full max-w-4xl mx-auto rounded-full shadow-lg">
+            <div class="container mx-auto px-4 py-2 flex justify-center space-x-4">
+                <a href="#home" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-full transition-colors duration-300" data-page="home-page">Home</a>
+                <a href="#popular" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-full transition-colors duration-300" data-page="popular-page">Popular Movies</a>
+                <a href="#genres" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-full transition-colors duration-300" data-page="genres-page">Genres</a>
+                <a href="#contact" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-full transition-colors duration-300" data-page="contact-page">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="w-full max-w-4xl mt-24">
+
+            <!-- Home Page -->
+            <section id="home-page" class="page-section transition-opacity duration-500 hidden">
+                <div class="bg-gray-800 rounded-xl p-8 shadow-xl">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-6">Welcome To Movie Suggestion!</h1>
+                    <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">Explore a world of cinematic wonders. Find your next favorite film right here.</p>
+                    <!-- Search bar -->
+                    <div class="mb-8 w-full">
+                        <input type="text" id="movie-search" placeholder="Search for a movie..." class="w-full rounded-full p-3 bg-gray-700 text-gray-200 border-2 border-gray-600 focus:outline-none focus:border-indigo-500 transition-colors duration-300">
+                    </div>
+                    <div id="home-movie-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Movie cards will be dynamically injected here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Movies Page -->
+            <section id="popular-page" class="page-section transition-opacity duration-500 hidden">
+                <div class="bg-gray-800 rounded-xl p-8 shadow-xl">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-6">Popular Movies</h1>
+                    <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">Check out the most talked-about and highly-rated movies everyone is watching right now.</p>
+                    <div id="popular-movie-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Popular movie cards will be dynamically injected here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Genres Page -->
+            <section id="genres-page" class="page-section transition-opacity duration-500 hidden">
+                <div class="bg-gray-800 rounded-xl p-8 shadow-xl">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-6">Explore by Genre</h1>
+                    <div id="genres-list" class="flex flex-wrap justify-center gap-2 mb-8">
+                        <!-- Genre buttons will be dynamically injected here by JS -->
+                    </div>
+                    <div id="genres-movie-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Movie cards for the selected genre will be dynamically injected here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Page -->
+            <section id="contact-page" class="page-section transition-opacity duration-500 hidden">
+                <div class="bg-gray-800 rounded-xl p-8 shadow-xl">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-6">Get in Touch</h1>
+                    <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">We'd love to hear from you! Please fill out the form below or reach out to us directly.</p>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300">Name</label>
+                            <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                            <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
+                            <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                        </div>
+                        <div class="flex justify-center">
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-section');
+            const searchInput = document.getElementById('movie-search');
+            const genresList = document.getElementById('genres-list');
+            const homeMovieList = document.getElementById('home-movie-list');
+            const popularMovieList = document.getElementById('popular-movie-list');
+            const genresMovieList = document.getElementById('genres-movie-list');
+
+            // Hardcoded movie data
+            const movies = [
+                { title: "The Martian", genre: "Sci-Fi", description: "An astronaut stranded on Mars must find a way to survive until he can be rescued.", isPopular: true, image: "https://i.pinimg.com/1200x/e5/52/02/e5520252b03ada02c6eb3f004a38b135.jpg" },
+                { title: "Inception", genre: "Sci-Fi", description: "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.", isPopular: true, image: "https://i.pinimg.com/736x/0b/e1/da/0be1dafba6a85a2b21dbb27102fd4d3b.jpg"  },
+                { title: "The Shawshank Redemption", genre: "Drama", description: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.", isPopular: true, image: "https://i.pinimg.com/736x/fa/cc/2d/facc2d4d6ab07064c1a3f736af5aded7.jpg" },
+                { title: "Finding Nemo", genre: "Animation", description: "After his son is captured in the Great Barrier Reef, a clownfish embarks on a journey to bring him home.", isPopular: false, image: "https://i.pinimg.com/736x/e3/15/1e/e3151e0a099a7aea3741a520948ddd82.jpg" },
+                { title: "The Dark Knight", genre: "Action", description: "With the help of his allies, Batman continues his war on crime as he tries to dismantle the remaining criminal organizations.", isPopular: true, image: "https://i.pinimg.com/1200x/f1/88/cc/f188cc546185c1f7b1b201c9a6108aeb.jpg" },
+                { title: "Pulp Fiction", genre: "Crime", description: "The lives of two mob hitmen, a boxer, a gangster's wife, and a pair of diner bandits intertwine in four tales of violence and redemption.", isPopular: false, image: "https://i.pinimg.com/1200x/f0/01/3c/f0013ca4a05245afde43e0eaa7d1a2ce.jpg" },
+                { title: "Jurassic Park", genre: "Sci-Fi", description: "A pragmatic paleontologist visits a dinosaur theme park, where he must protect his children after a power failure.", isPopular: false, image: "https://i.pinimg.com/736x/a8/a7/70/a8a7702721817c8289afefe6a8db969f.jpg" },
+                { title: "Forrest Gump", genre: "Drama", description: "The presidencies of Kennedy and Johnson, the Vietnam War, and other historical events unfold from the perspective of an Alabama man with an IQ of 75.", isPopular: true, image: "https://i.pinimg.com/1200x/02/6b/0d/026b0d4dab1abe1c5f4460d6a45ae2ab.jpg" },
+                { title: "The Grand Budapest Hotel", genre: "Comedy", description: "The adventures of Gustave H., a legendary concierge at a famous European hotel, and Zero Moustafa, the lobby boy who becomes his most trusted friend.", isPopular: false, image: "https://i.pinimg.com/1200x/fc/49/df/fc49df84d8469cfab0d44e2e62dd2559.jpg" },
+                { title: "Frozen", genre: "Animation", description: "When the kingdom of Arendelle is trapped in an eternal winter, a fearless princess sets off on a journey to find her sister.", isPopular: false, image: "https://i.pinimg.com/1200x/9b/21/51/9b21512f81a0d33fcce80d31467032f7.jpg" },
+                { title: "Interstellar", genre: "Sci-Fi", description: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.", isPopular: true, image: "https://i.pinimg.com/1200x/0b/34/ce/0b34ce2145b475247577a5d438a199b0.jpg"},
+                { title: "La La Land", genre: "Musical", description: "While navigating their careers in Los Angeles, a pianist and an actress fall in love while trying to reconcile their aspirations for the future.", isPopular: false, image: "https://i.pinimg.com/736x/97/30/48/9730484e254d6a9079b31be0a37f86e3.jpg" }
+            ];
+
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.add('hidden');
+                });
+                document.getElementById(pageId).classList.remove('hidden');
+            }
+
+            function generateMovieCard(movie) {
+                return `
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg transform transition-transform duration-300 hover:scale-105">
+                        <img src="${movie.image}" alt="${movie.title} Poster" class="w-full h-auto">
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold mb-2">${movie.title}</h3>
+                            <p class="text-gray-400 text-sm mb-2">${movie.description}</p>
+                            <span class="inline-block bg-gray-700 rounded-full px-3 py-1 text-xs font-semibold text-gray-300">#${movie.genre}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderMovies(movieArray, containerElement) {
+                const movieHtml = movieArray.map(movie => generateMovieCard(movie)).join('');
+                containerElement.innerHTML = movieHtml;
+            }
+
+            function renderGenres() {
+                const allGenres = [...new Set(movies.map(movie => movie.genre))];
+                const genreButtonsHtml = allGenres.map(genre => {
+                    return `
+                        <button class="genre-button px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors duration-300" data-genre="${genre}">${genre}</button>
+                    `;
+                }).join('');
+                genresList.innerHTML = genreButtonsHtml;
+            }
+
+            // Initial rendering
+            const popularMovies = movies.filter(movie => movie.isPopular);
+            renderMovies(movies.slice(0, 6), homeMovieList);
+            renderMovies(popularMovies, popularMovieList);
+            renderGenres();
+
+            // Event Listeners
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const pageId = event.target.dataset.page;
+                    showPage(pageId);
+                });
+            });
+
+            searchInput.addEventListener('keyup', (event) => {
+                const searchTerm = event.target.value.toLowerCase();
+                const filteredMovies = movies.filter(movie => movie.title.toLowerCase().includes(searchTerm));
+                renderMovies(filteredMovies, homeMovieList);
+            });
+
+            genresList.addEventListener('click', (event) => {
+                if (event.target.classList.contains('genre-button')) {
+                    const genre = event.target.dataset.genre;
+                    const filteredMovies = movies.filter(movie => movie.genre === genre);
+                    renderMovies(filteredMovies, genresMovieList);
+                }
+            });
+
+            // Initial page load
+            const initialPage = window.location.hash.substring(1) || 'home-page';
+            showPage(initialPage);
+        });
+    </script>
+
+</body>
+</html>
